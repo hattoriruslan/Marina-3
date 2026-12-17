@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С любовью к Марине</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #fdfbf7;
+            --bg-soft: #fff4f0;
+            --rose: #ff9a9e;
+            --pink: #f6c2ff;
+            --gradient: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            --text: #2c1e1f;
+            --muted: #8b7a7b;
+            --accent: #d86b8f;
+            --card: rgba(255, 255, 255, 0.82);
+            --radius: 20px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-main);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        /* Лёгкие «лепестки» на фоне */
+        .petal {
+            position: fixed;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            filter: blur(16px);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 12s infinite ease-in-out;
+        }
+        .petal-1 { background: var(--rose); top: 15%; left: 10%; animation-delay: -2s; }
+        .petal-2 { background: var(--pink); top: 35%; right: 12%; animation-delay: -5s; }
+        .petal-3 { background: var(--accent); bottom: 25%; left: 20%; animation-delay: -8s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-12px, 14px); }
+            75% { transform: translate(8px, -10px); }
+        }
+
+        header {
+            padding: 1.5rem 1rem;
+            text-align: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--muted);
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: #fff;
+            border: 1px solid rgba(255,255,255,0.6);
+            backdrop-filter: blur(6px);
+            border-radius: 999px;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            margin-bottom: 1.5rem;
+            color: var(--muted);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 0.75rem;
+        }
+        .hero p {
+            color: var(--muted);
+            font-size: 1.15rem;
+            max-width: 560px;
+            margin: 0 auto 3rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            background: var(--gradient);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: transform 0.2s, filter 0.2s;
+            box-shadow: 0 8px 24px rgba(255,154,158,0.3);
+        }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        section {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        .section-sub {
+            color: var(--muted);
+            margin-bottom: 2.5rem;
+            font-size: 1rem;
+        }
+
+        /* Карточки признаний */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(216, 107, 143, 0.45);
+        }
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .card p { color: var(--muted); font-size: 0.95rem; }
+
+        /* Моменты */
+        .moments {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+        .moment-tag {
+            background: rgba(245, 236, 234, 0.65);
+            border-radius: 14px;
+            padding: 0.55rem 1rem;
+            font-size: 0.88rem;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .dot {
+            width: 8px; height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Цитата */
+        .quote {
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-left: 5px solid var(--accent);
+        }
+        .quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--text);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            margin-top: 2rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 2.6rem; }
+            .petal { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="petal petal-1"></div>
+    <div class="petal petal-2"></div>
+    <div class="petal petal-3"></div>
+
+    <header>
+        <div class="logo">С любовью к Марине</div>
+    </header>
+
+    <div class="hero">
+        <div class="badge">💖 Тёплые слова только для тебя</div>
+        <h1>Марина, ты — <em>моё самое дорогое</em></h1>
+        <p>Здесь собраны моменты, чувства и простые слова, которые хочется повторять каждый день.</p>
+        <a href="#moments" class="btn">Пролистать моменты</a>
+    </div>
+
+    <section id="why">
+        <h2 class="section-title reveal">Почему ты особенная</h2>
+        <p class="section-sub reveal">Несколько строк о том, что я в тебе ценю больше всего.</p>
+        <div class="cards">
+            <div class="card reveal">
+                <h3>Твоя улыбка</h3>
+                <p>Она разгоняет любую хмурость и делает день светлее. Даже если за окном дождь — ты умеешь включить солнце.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Твой смех</h3>
+                <p>Это самый уютный звук на свете. Он как тёплый плед и чашка чая в холодный вечер.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Твоя забота</h3>
+                <p>Ты замечаешь мелочи, о которых я забываю, и делаешь мир вокруг чуть добрее.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Твоя искренность</h3>
+                <p>С тобой не нужно притворяться. Рядом с тобой я могу быть собой — и это самое ценное.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="moments">
+        <h2 class="section-title reveal">Наши маленькие моменты</h2>
+        <p class="section-sub reveal">Самые обычные дни, которые стали особенными.</p>
+        <div class="moments">
+            
+        
+            <div class="moment-tag reveal"><span class="dot"></span> Твои объятия, когда день был тяжёлым</div>
+            
+            <div class="moment-tag reveal"><span class="dot"></span> Просто быть рядом — уже счастье</div>
+        </div>
+    </section>
+
+    <section id="quote">
+        <div class="quote reveal">
+            <p>«Любовь — это не громкие слова, а тихое “ты здесь” и “я рядом”».</p>
+        </div>
+    </section>
+
+    <section id="forever">
+        <h2 class="section-title reveal">Обещаю</h2>
+        <p class="section-sub reveal">Слова, которые хочу держать всегда.</p>
+        <div class="cards">
+            <div class="card reveal">
+                <h3>Быть рядом</h3>
+                <p>В хорошие и трудные дни. Когда всё легко и когда всё сложно — я буду здесь.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Слушать тебя</h3>
+                <p>Не перебивая. Не думая о своём. Просто быть внимательным к каждому твоему слову.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Радовать мелочами</h3>
+                <p>Чашка любимого чая, цветок без повода, тёплое сообщение посреди дня — ради твоей улыбки.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        С любовью, <strong>Руслан</strong> ❤️<br>
+        2026
+    </footer>
+
+    <script>
+        // Плавное появление блоков при прокрутке
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
